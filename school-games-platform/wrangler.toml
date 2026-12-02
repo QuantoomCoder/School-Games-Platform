@@ -1,3 +1,8 @@
 name = "school-games-platform"
 compatibility_date = "2026-12-02"
 pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "school-games-db"
+database_id = "0f90b212-1208-489e-b29f-fba7fd1fdc4b"
