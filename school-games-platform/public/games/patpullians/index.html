@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adventure of Patpullians</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="menu" class="screen">
+  <div class="plaque">
+    <div class="flag"></div>
+    <h1>Adventure of Patpullians</h1>
+    <p>Satu hari di Pentas Karya SMK Negeri 40 Jakarta. Susun blok kode, gerakkan karaktermu, selesaikan misinya.</p>
+    <div class="btns"><button class="btn red" id="btn-play">Mulai main</button><button class="btn" id="btn-help">Cara main</button><button class="btn" id="btn-rank">Ranking</button></div>
+  </div>
+</section>
+
+<section id="custom" class="screen" hidden>
+  <div class="plaque wide">
+    <div class="flag"></div>
+    <h1>Buat karaktermu</h1>
+    <div class="cust-top">
+      <div class="av-card"><canvas id="av" width="80" height="108" aria-label="Pratinjau karakter"></canvas></div>
+      <div class="cust-fields">
+        <div class="field"><label class="lbl" for="in-name">Nama</label><input id="in-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Namamu"></div>
+        <span class="err" id="name-err" hidden>Isi namamu dulu, ya!</span>
+        <div class="field"><span class="lbl">Gender</span><div class="opts" id="genders"></div></div>
+        <div class="field"><span class="lbl">Kulit</span><div class="opts" id="skins"></div></div>
+        <div class="field" id="f-bottom" hidden><span class="lbl">Bawahan</span><div class="opts" id="bottoms"></div></div>
+      </div>
+    </div>
+    <div class="field col"><span class="lbl">Jurusan</span><div class="opts" id="jurs"></div></div>
+    <div class="btns"><button class="btn green" id="go">Mulai bermain</button><button class="btn" id="custom-back">Kembali</button></div>
+  </div>
+</section>
+
+<section id="game" class="screen" hidden>
+  <div class="play">
+    <div class="stage">
+      <div class="pill" id="hud-top"><b id="hud-map"></b><span id="hud-obj"></span><span id="hud-stat">Waktu <b id="hud-time">00:00</b> &middot; Percobaan <b id="hud-runs">0</b></span></div>
+      <div class="cam" id="cam">
+        <canvas id="cv" aria-label="Peta sekolah"></canvas>
+        <div id="toast" hidden role="status"></div>
+        <div id="dlg" hidden role="dialog"><b id="dlg-who"></b><p id="dlg-txt"></p><button class="btn sm" id="dlg-next">Lanjut</button><div id="dlg-ch"></div></div>
+        <div id="fade"><span id="fade-t"></span></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel"><div class="ph"><h2>Misi</h2><div class="btns"><button class="btn sm tog" id="tog-help" aria-pressed="false" title="Tandai tujuan misi di peta">Bantuan</button><button class="btn sm tog" id="tog-grid" aria-pressed="false" title="Tampilkan grid dan jumlah langkah">Grid</button></div></div><ol id="quests"></ol><h3 class="sub" id="side-h" hidden>Side quest (opsional)</h3><ol id="sides"></ol></div>
+      <div class="panel">
+        <h2>Blok kode</h2>
+        <div class="palette" id="palette">
+          <button class="pb move" draggable="true" data-b="move">Jalan</button>
+          <button class="pb repeat" draggable="true" data-b="repeat">Ulangi</button>
+          <button class="pb until" draggable="true" data-b="until">Ulangi sampai terhalang</button>
+          <button class="pb interact" draggable="true" data-b="interact">Interaksi</button>
+        </div>
+        <div class="prog" id="prog" aria-label="Programmu"></div>
+        <div class="btns"><button class="btn red" id="run">▶ Jalankan</button><button class="btn" id="stop" disabled>■ Berhenti</button><button class="btn sm" id="clear">Hapus</button><button class="btn sm" id="back">Menu</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="end" class="screen" hidden>
+  <div class="plaque wide">
+    <div class="flag"></div>
+    <h1>SELESAI / TAMAT</h1>
+    <p>Terima kasih sudah membantu Pentas Karya hari ini.</p>
+    <div class="res"><canvas id="end-av" width="80" height="108" aria-hidden="true"></canvas><div><b class="res-name" id="end-name"></b><span class="chip" id="end-jur"></span></div></div>
+    <div class="stats">
+      <div class="stat"><small>Waktu</small><b id="end-time"></b></div>
+      <div class="stat"><small>Percobaan</small><b id="end-runs"></b></div>
+      <div class="stat"><small>Side quest</small><b id="end-side"></b></div>
+      <div class="stat"><small>Peringkat</small><b id="end-pos"></b></div>
+    </div>
+    <ul class="sidelist" id="end-sidelist"></ul>
+    <p class="rank-note" id="end-rank"></p>
+    <div class="btns"><button class="btn red" id="again">Main lagi</button><button class="btn" id="end-rank-btn">Lihat ranking</button><button class="btn" id="to-menu">Menu</button></div>
+  </div>
+</section>
+
+<section id="rank" class="screen" hidden>
+  <div class="plaque wide">
+    <div class="flag"></div>
+    <h1>Ranking</h1>
+    <p>Diurutkan dari waktu tercepat. Kalau waktunya sama, yang percobaannya lebih sedikit menang. Kolom Side quest menunjukkan berapa dari 3 side quest yang diselesaikan.</p>
+    <div class="tabs" id="rank-tabs" role="tablist" aria-label="Pilih ranking"></div>
+    <div class="tbl-wrap"><table class="tbl" id="rank-tbl">
+      <thead><tr><th class="num">#</th><th>Nama</th><th class="jc">Jurusan</th><th class="num">Waktu</th><th class="num"><span class="full">Percobaan</span><span class="short">Coba</span></th><th class="num"><span class="full">Side quest</span><span class="short">SQ</span></th></tr></thead>
+      <tbody id="rank-body"></tbody></table></div>
+    <div class="btns"><button class="btn" id="rank-back">Kembali</button></div>
+  </div>
+</section>
+
+<dialog id="help"><h2>Cara main</h2>
+<p>Klik atau seret blok ke area program. <b>Jalan</b> menggerakkan karakter, <b>Interaksi</b> berbicara atau mengambil benda di depanmu. <b>Ulangi</b> mengulang blok di dalamnya. Klik area kosong di dalam blok Ulangi untuk memilihnya sebagai tempat blok berikutnya.</p>
+<p>Ikuti misi di panel kanan. Tekan Jalankan untuk melihat programmu bekerja.</p>
+<p>Ada <b>side quest</b> (wawancara stan, istirahat di kantin, pungut sampah). Sifatnya opsional dan bisa dilewati lewat pilihan dialog, tapi setiap yang kamu kerjakan menambah waktu dan tercatat di Ranking.</p>
+<p>Waktumu dan jumlah percobaan (berapa kali kamu menekan Jalankan) dicatat di <b>Ranking</b>. Makin cepat dan makin sedikit percobaan, makin tinggi posisimu.</p>
+<button class="btn" onclick="this.closest('dialog').close()">Mengerti</button></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hint.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/scores.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/game.js"></script>
+<script src="js/menu.js"></script>
+<!-- <script src="js/dev.js"></script> matikan baris ini sebelum rilis -->
+</body>
+</html>
