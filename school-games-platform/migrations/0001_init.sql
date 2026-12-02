@@ -39,3 +39,6 @@ CREATE INDEX IF NOT EXISTS idx_patpullians_ranking
 
 CREATE INDEX IF NOT EXISTS idx_patpullians_player
   ON patpullians_runs(player_id);
+
+CREATE INDEX IF NOT EXISTS idx_flappy_ranking
+  ON flappy_scores(best_score DESC, achieved_at ASC);
